@@ -1,0 +1,38 @@
+import dotenv from 'dotenv'
+dotenv.config()
+import express from 'express'
+import cors from 'cors'
+import cookieParser from 'cookie-parser'
+
+import AuthRoutes from './routes/Auth.route.js'
+import errorMiddleware from './middlawares/error-middleware.js'
+
+const app = express()
+app.use(express.json())
+app.use(
+  cors({
+    origin: 'http://localhost:5001', // фронт
+    credentials: true, // если используешь cookies или Authorization
+  }),
+)
+app.use(cookieParser())
+
+const PORT = process.env.PORT
+
+app.use('/api', AuthRoutes)
+app.use('/api',)
+app.use(errorMiddleware)
+
+app.get('/', (req, res) => {
+  res.send('Сервер работает ✅')
+})
+
+app.listen(PORT, () => {
+  console.log('Server is running!!', PORT)
+})
+
+console.log('GMAIL_USERNAME:', process.env.GMAIL_USERNAME)
+console.log(
+  'GMAIL_PASSWORD:',
+  process.env.GMAIL_PASSWORD ? 'process.env.GMAIL_PASSWORD' : 'нет пароля',
+)
