@@ -11,7 +11,7 @@ import errorMiddleware from './middlawares/error-middleware.js'
 const app = express()
 app.use('/uploads', express.static('uploads'))
 app.use(express.json())
-const FRONTEND_URL = process.env.FRONTEND_URL;
+const FRONTEND_URL = process.env.CLIENT_URL;
 app.use(
   cors({
     origin: FRONTEND_URL, // фронт
