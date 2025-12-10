@@ -125,12 +125,17 @@ class UserController {
     try {
       const userId = req.user.id
       const { username } = req.body
-      
+
       if (!username || username.trim().length < 2) {
-        throw AppiError.BadRequest('Имя пользователя должно содержать минимум 2 символа')
+        throw AppiError.BadRequest(
+          'Имя пользователя должно содержать минимум 2 символа',
+        )
       }
-      
-      const updatedUser = await userService.updateProfile(userId, username.trim())
+
+      const updatedUser = await userService.updateProfile(
+        userId,
+        username.trim(),
+      )
       return res.json(updatedUser)
     } catch (e) {
       next(e)

@@ -141,7 +141,8 @@ class UserService {
 
   // Новый метод для получения профиля пользователя
   async getUserProfile(userId) {
-    const userProfile = await db.query(`
+    const userProfile = await db.query(
+      `
       SELECT 
         auth.id,
         auth.username,
@@ -153,40 +154,48 @@ class UserService {
       LEFT JOIN posts ON auth.id = posts.user_id
       WHERE auth.id = $1
       GROUP BY auth.id, auth.username, auth.nickname, auth.isactivated, auth.created_at
-    `, [userId])
-    
+    `,
+      [userId],
+    )
+
     if (userProfile.rows.length === 0) {
       throw AppiError.BadRequest('Пользователь не найден')
     }
-    
+
     return userProfile.rows[0]
   }
 
   // Метод для обновления профиля
   async updateProfile(userId, username) {
-    const updatedUser = await db.query(`
+    const updatedUser = await db.query(
+      `
       UPDATE auth 
       SET username = $1 
       WHERE id = $2 
       RETURNING id, username, nickname, isactivated, created_at
-    `, [username, userId])
-    
+    `,
+      [username, userId],
+    )
+
     if (updatedUser.rows.length === 0) {
       throw AppiError.BadRequest('Пользователь не найден')
     }
 
     // Получим количество постов для полного профиля
-    const postsCount = await db.query(`
+    const postsCount = await db.query(
+      `
       SELECT COUNT(*) as posts_count
       FROM posts
       WHERE user_id = $1
-    `, [userId])
-    
+    `,
+      [userId],
+    )
+
     const result = {
       ...updatedUser.rows[0],
-      posts_count: parseInt(postsCount.rows[0].posts_count) || 0
+      posts_count: parseInt(postsCount.rows[0].posts_count) || 0,
     }
-    
+
     return result
   }
 }
