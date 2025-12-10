@@ -1,5 +1,5 @@
 import AppiError from "../exeptions/api-error.js";
-import tokenService from "../service/token-service.js";
+import tokenService from "../service/AuthService/token-service.js";
 
 export default function (req, res, next) {
   try {

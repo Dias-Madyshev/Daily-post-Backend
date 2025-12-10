@@ -1,6 +1,6 @@
 import dotenv from 'dotenv'
 import nodemailer from 'nodemailer'
-import path from 'path'
+
 
 // обязательно укажи путь, т.к. mail-service глубже
 dotenv.config()
@@ -41,7 +41,7 @@ class MailService {
                 to,
                 subject: 'Активация аккаунта ' + (process.env.API_URL || ''),
                 html: `<div>
-                        <h1>Я люблю Алинку жаным соскучился сино </h1>
+                        <h1>Перейдите по ссылки и активируйте аккаунт</h1>
                         <a href="${link}">${link}</a>
                        </div>`
             })

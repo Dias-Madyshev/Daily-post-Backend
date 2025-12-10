@@ -3,11 +3,13 @@ dotenv.config()
 import express from 'express'
 import cors from 'cors'
 import cookieParser from 'cookie-parser'
+import PostsRoutes from './routes/Post.route.js'
 
 import AuthRoutes from './routes/Auth.route.js'
 import errorMiddleware from './middlawares/error-middleware.js'
 
 const app = express()
+app.use('/uploads', express.static('uploads'))
 app.use(express.json())
 app.use(
   cors({
@@ -20,7 +22,8 @@ app.use(cookieParser())
 const PORT = process.env.PORT
 
 app.use('/api', AuthRoutes)
-app.use('/api',)
+app.use('/api', PostsRoutes)
+
 app.use(errorMiddleware)
 
 app.get('/', (req, res) => {
