@@ -4,28 +4,44 @@ const { Pool } = pkg
 // Отладочная информация
 console.log('=== DB Configuration Debug ===')
 console.log('DATABASE_URL available:', !!process.env.DATABASE_URL)
+
+let connectionString = process.env.DATABASE_URL
+
 if (process.env.DATABASE_URL) {
+  // Проверяем, содержит ли URL команду psql
+  if (
+    process.env.DATABASE_URL.includes("psql '") &&
+    process.env.DATABASE_URL.includes("'")
+  ) {
+    // Извлекаем URL из команды psql
+    const match = process.env.DATABASE_URL.match(/psql '([^']+)'/)
+    if (match && match[1]) {
+      connectionString = match[1]
+      console.log('📝 Extracted connection string from psql command')
+    }
+  }
+
   // Полное логирование с маскированием пароля для отладки
-  const maskedUrl = process.env.DATABASE_URL.replace(/:[^@]*@/, ':****@')
+  const maskedUrl = connectionString.replace(/:[^@]*@/, ':****@')
   console.log('Full DATABASE_URL (masked):', maskedUrl)
 
   // Логируем только часть строки подключения для безопасности
-  const urlParts = process.env.DATABASE_URL.split('@')
+  const urlParts = connectionString.split('@')
   const host = urlParts[1] ? urlParts[1].split('/')[0] : 'unknown'
   console.log('Database host:', host)
-  console.log('Connection string length:', process.env.DATABASE_URL.length)
+  console.log('Connection string length:', connectionString.length)
 
   // Проверяем, есть ли проблемные символы
   console.log(
     'URL starts with postgresql://?',
-    process.env.DATABASE_URL.startsWith('postgresql://'),
+    connectionString.startsWith('postgresql://'),
   )
 } else {
   console.error('❌ DATABASE_URL is not defined!')
 }
 
 const poolConfig = {
-  connectionString: process.env.DATABASE_URL,
+  connectionString: connectionString,
   ssl:
     process.env.NODE_ENV === 'production'
       ? { rejectUnauthorized: false }
