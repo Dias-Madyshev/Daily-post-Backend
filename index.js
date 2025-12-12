@@ -8,14 +8,39 @@ import AuthRoutes from './routes/Auth.route.js'
 import errorMiddleware from './middlawares/error-middleware.js'
 import pool from './db.js'
 
+// Проверяем критически важные переменные окружения
+console.log('=== Environment Variables Debug ===')
+console.log('DATABASE_URL:', process.env.DATABASE_URL ? 'Set' : 'Not set')
+console.log('NODE_ENV:', process.env.NODE_ENV)
+console.log('PORT:', process.env.PORT)
+console.log('API_URL:', process.env.API_URL)
+console.log('CLIENT_URL:', process.env.CLIENT_URL)
+
+if (!process.env.DATABASE_URL) {
+  console.error('❌ DATABASE_URL environment variable is not set!')
+  process.exit(1)
+}
+
 // Тест подключения к БД при старте
 async function testDatabaseConnection() {
   try {
+    console.log('DATABASE_URL:', process.env.DATABASE_URL ? 'Set' : 'Not set')
+    console.log('NODE_ENV:', process.env.NODE_ENV)
+
+    if (!process.env.DATABASE_URL) {
+      throw new Error('DATABASE_URL environment variable is not set')
+    }
+
+    if (!process.env.DATABASE_URL) {
+      throw new Error('DATABASE_URL environment variable is not set')
+    }
+
     const client = await pool.connect()
     console.log('✅ Database connection successful')
     client.release()
   } catch (err) {
     console.error('❌ Database connection failed:', err.message)
+    console.error('Full error:', err)
     process.exit(1)
   }
 }
