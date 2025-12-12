@@ -28,10 +28,11 @@ class UserService {
     )
 
     //отправка сообщения на почту — ссылка на серверный endpoint
-    await MailService.sendMailMessage(
+    // Отправляем письмо асинхронно, не блокируя регистрацию
+    MailService.sendMailMessage(
       username,
       `${process.env.API_URL}/api/activate/${ActivationLink}`,
-    )
+    ).catch(err => console.error('Mail sending failed:', err))
 
     const userDto = new UserDto(newUser.rows[0]) //id,email,activ я отправляю сюда данные при создание пользывателя
     const Tokens = tokenService.createToken({ ...userDto }) //отправляем все это в пэйлоуд для создание токенов
